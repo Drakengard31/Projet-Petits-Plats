@@ -49,11 +49,13 @@ export default function TagFilters({  recipeCount, ingredients,appliances, usten
                             {filteredIngredients.map((ingredient) => (
                                 <li
                                     key={ingredient}
+                                    className={
+                                        selectedIngredients.includes(ingredient)
+                                            ? "is-selected"
+                                            : ""
+                                    }
                                     onClick={() => onToggleIngredient(ingredient)}
-                                    style={{
-                                        cursor: "pointer",
-                                        fontWeight: selectedIngredients.includes(ingredient) ? "bold" : "normal"
-                                    }}
+                                    style={{ cursor: "pointer" }}
                                 >
                                     {ingredient}
                                     {selectedIngredients.includes(ingredient) && " ✓"}
@@ -88,13 +90,13 @@ export default function TagFilters({  recipeCount, ingredients,appliances, usten
                             {filteredAppliances.map((appliance) => (
                                 <li
                                     key={appliance}
+                                    className={
+                                        selectedAppliances.includes(appliance)
+                                            ? "is-selected"
+                                            : ""
+                                    }
                                     onClick={() => onToggleAppliance(appliance)}
-                                    style={{
-                                        cursor: "pointer",
-                                        fontWeight: selectedAppliances.includes(appliance)
-                                            ? "bold"
-                                            : "normal"
-                                    }}
+                                    style={{ cursor: "pointer" }}
                                 >
                                     {appliance}
                                     {selectedAppliances.includes(appliance) && " ✓"}
@@ -129,13 +131,13 @@ export default function TagFilters({  recipeCount, ingredients,appliances, usten
                             {filteredUstensils.map((ustensil) => (
                                 <li
                                     key={ustensil}
+                                    className={
+                                        selectedUstensils.includes(ustensil)
+                                            ? "is-selected"
+                                            : ""
+                                    }
                                     onClick={() => onToggleUstensil(ustensil)}
-                                    style={{
-                                        cursor: "pointer",
-                                        fontWeight: selectedUstensils.includes(ustensil)
-                                            ? "bold"
-                                            : "normal"
-                                    }}
+                                    style={{ cursor: "pointer" }}
                                 >
                                     {ustensil}
                                     {selectedUstensils.includes(ustensil) && " ✓"}

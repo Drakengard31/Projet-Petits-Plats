@@ -14,8 +14,9 @@ export default function Home () {
     const [selectedAppliances, setSelectedAppliances] = useState([]);
     const [selectedUstensils, setSelectedUstensils] = useState([]);
 
+
     const filteredRecipes = recipes.filter((recipe) => {
-        const searchText = search.toLowerCase();
+        const searchText = search.trim().toLowerCase();
 
         const nameMatch = recipe.name.toLowerCase().includes(searchText);
 
@@ -27,7 +28,11 @@ export default function Home () {
             item.ingredient.toLowerCase().includes(searchText)
         );
 
-        const matchesSearch = nameMatch || descriptionMatch || ingredientMatch;
+        const matchesSearch =
+            searchText.length < 3 ||
+            nameMatch ||
+            descriptionMatch ||
+            ingredientMatch;
 
         const matchesIngredients = selectedIngredients.every((selectedIngredient) =>
 
@@ -35,9 +40,9 @@ export default function Home () {
                 item.ingredient.trim().toLowerCase() === selectedIngredient
             )
         );
-        const matchesAppliances =
-            selectedAppliances.length === 0 ||
-            selectedAppliances.includes(recipe.appliance.trim().toLowerCase());
+        const matchesAppliances = selectedAppliances.every((selectedAppliance) =>
+            recipe.appliance.trim().toLowerCase() === selectedAppliance
+        );
 
         const matchesUstensils = selectedUstensils.every((selectedUstensil) =>
             recipe.ustensils.some(
@@ -54,7 +59,7 @@ export default function Home () {
     });
     const allIngredients = [
         ...new Set(
-            recipes.flatMap((recipe) =>
+            filteredRecipes.flatMap((recipe) =>
                 recipe.ingredients.map((item) =>
                     item.ingredient.trim().toLowerCase()
                 )
@@ -63,20 +68,21 @@ export default function Home () {
     ];
     const allAppliances = [
         ...new Set(
-            recipes.map((recipe) =>
+            filteredRecipes.map((recipe) =>
                 recipe.appliance.trim().toLowerCase()
             )
         ),
     ];
     const allUstensils = [
         ...new Set(
-            recipes.flatMap((recipe) =>
+            filteredRecipes.flatMap((recipe) =>
                 recipe.ustensils.map((ustensil) =>
                     ustensil.trim().toLowerCase()
                 )
             )
         ),
     ];
+
 
     return (
       <>
