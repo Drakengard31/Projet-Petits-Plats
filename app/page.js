@@ -1,69 +1,131 @@
-import Image from "next/image";
-import styles from "./page.module.css";
+"use client"
 
-export default function Home() {
-  return (
-    <div className={styles.page}>
-      <main className={styles.main}>
-        <Image
-          className={styles.logo}
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className={styles.intro}>
-          <h1>
-            To get started, edit the{" "}
-            <code className={styles.code}>page.js</code> file.
-          </h1>
-          <p>
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className={styles.ctas}>
-          <a
-            className={styles.primary}
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className={styles.logo}
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className={styles.secondary}
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
+import recipes from "./data/recipes.json"
+import RecipeList from "./components/RecipeList";
+import Header from "./components/Header";
+import Hero from "./components/Hero";
+import TagFilters from "./components/TagFilters";
+import { useState } from "react";
+
+
+export default function Home () {
+    const [search, setSearch] = useState("");
+    const [selectedIngredients, setSelectedIngredients] = useState([]);
+    const [selectedAppliances, setSelectedAppliances] = useState([]);
+    const [selectedUstensils, setSelectedUstensils] = useState([]);
+
+    const filteredRecipes = recipes.filter((recipe) => {
+        const searchText = search.toLowerCase();
+
+        const nameMatch = recipe.name.toLowerCase().includes(searchText);
+
+        const descriptionMatch = recipe.description
+            .toLowerCase()
+            .includes(searchText);
+
+        const ingredientMatch = recipe.ingredients.some((item) =>
+            item.ingredient.toLowerCase().includes(searchText)
+        );
+
+        const matchesSearch = nameMatch || descriptionMatch || ingredientMatch;
+
+        const matchesIngredients = selectedIngredients.every((selectedIngredient) =>
+
+            recipe.ingredients.some((item) =>
+                item.ingredient.trim().toLowerCase() === selectedIngredient
+            )
+        );
+        const matchesAppliances =
+            selectedAppliances.length === 0 ||
+            selectedAppliances.includes(recipe.appliance.trim().toLowerCase());
+
+        const matchesUstensils = selectedUstensils.every((selectedUstensil) =>
+            recipe.ustensils.some(
+                (ustensil) => ustensil.trim().toLowerCase() === selectedUstensil
+            )
+        );
+
+        return (
+            matchesSearch &&
+            matchesIngredients &&
+            matchesAppliances &&
+            matchesUstensils
+        );
+    });
+    const allIngredients = [
+        ...new Set(
+            recipes.flatMap((recipe) =>
+                recipe.ingredients.map((item) =>
+                    item.ingredient.trim().toLowerCase()
+                )
+            )
+        ),
+    ];
+    const allAppliances = [
+        ...new Set(
+            recipes.map((recipe) =>
+                recipe.appliance.trim().toLowerCase()
+            )
+        ),
+    ];
+    const allUstensils = [
+        ...new Set(
+            recipes.flatMap((recipe) =>
+                recipe.ustensils.map((ustensil) =>
+                    ustensil.trim().toLowerCase()
+                )
+            )
+        ),
+    ];
+
+    return (
+      <>
+        <Header />
+
+      <main>
+      <Hero
+          search={search}
+          onSearchChange={setSearch}
+      />
+
+          <TagFilters
+              recipeCount={filteredRecipes.length}
+
+              ingredients={allIngredients}
+              appliances={allAppliances}
+              ustensils={allUstensils}
+
+              selectedIngredients={selectedIngredients}
+              selectedAppliances={selectedAppliances}
+              selectedUstensils={selectedUstensils}
+
+              onToggleIngredient={(ingredient) => {
+                  setSelectedIngredients((previous) =>
+                      previous.includes(ingredient)
+                          ? previous.filter((item) => item !== ingredient)
+                          : [...previous, ingredient]
+                  );
+              }}
+
+              onToggleAppliance={(appliance) => {
+                  setSelectedAppliances((previous) =>
+                      previous.includes(appliance)
+                          ? previous.filter((item) => item !== appliance)
+                          : [...previous, appliance]
+                  );
+              }}
+
+              onToggleUstensil={(ustensil) => {
+                  setSelectedUstensils((previous) =>
+                      previous.includes(ustensil)
+                          ? previous.filter((item) => item !== ustensil)
+                          : [...previous, ustensil]
+                  );
+              }}
+          />
+
+          <RecipeList recipes={filteredRecipes} />
       </main>
-    </div>
+        </>
   );
 }
