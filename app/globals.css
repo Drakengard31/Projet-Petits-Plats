@@ -175,3 +175,129 @@ body {
   letter-spacing: 2px;
   color: #222222;
 }
+
+.selected-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 15px;
+}
+
+.selected-tag {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 25px;
+  min-width: 145px;
+  padding: 12px;
+  background-color: #ffd15a;
+  border: none;
+  border-radius: 8px;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.selected-tag span {
+  font-size: 20px;
+  font-weight: bold;
+}
+
+/* MENUS DEROULANTS */
+
+.ingredient-filter,
+.appliance-filter,
+.ustensil-filter {
+  position: relative;
+}
+
+.ingredient-dropdown,
+.appliance-dropdown,
+.ustensil-dropdown {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 0;
+  width: 350px;
+  max-width: 85vw;
+  background-color: #ffffff;
+  border-radius: 0 0 12px 12px;
+  padding: 15px;
+  z-index: 10;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.12);
+}
+
+.ingredient-dropdown input,
+.appliance-dropdown input,
+.ustensil-dropdown input {
+  width: 100%;
+  padding: 14px;
+  border: 1px solid #cccccc;
+  border-radius: 4px;
+  font-size: 16px;
+  outline: none;
+}
+
+.ingredient-dropdown input:focus,
+.appliance-dropdown input:focus,
+.ustensil-dropdown input:focus {
+  border-color: #999999;
+}
+
+.ingredient-dropdown ul,
+.appliance-dropdown ul,
+.ustensil-dropdown ul {
+  list-style: none;
+  padding: 0;
+  margin: 15px -15px -15px;
+  max-height: 350px;
+  overflow-y: auto;
+}
+
+.ingredient-dropdown li,
+.appliance-dropdown li,
+.ustensil-dropdown li {
+  padding: 12px 15px;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.ingredient-dropdown li:hover,
+.appliance-dropdown li:hover,
+.ustensil-dropdown li:hover {
+  background-color: #ffd15a;
+}
+
+/* BOUTONS DES FILTRES */
+
+.ingredient-filter > button,
+.appliance-filter > button,
+.ustensil-filter > button {
+  width: 148px;
+  height: 56px;
+  padding: 0 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background-color: #ffffff;
+  border: none;
+  border-radius: 10px;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+/* FLECHE DES MENUS */
+
+.ingredient-filter > button::after,
+.appliance-filter > button::after,
+.ustensil-filter > button::after {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-right: 1px solid #222;
+  border-bottom: 1px solid #222;
+  transform: rotate(45deg);
+  margin-top: -4px;
+}
+.filter-button.is-open::after {
+  transform: rotate(225deg);
+  margin-top: 4px;
+}
