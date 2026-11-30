@@ -2,7 +2,6 @@
 
 import recipes from "./data/recipes.json"
 import RecipeList from "./components/RecipeList";
-import Header from "./components/Header";
 import Hero from "./components/Hero";
 import TagFilters from "./components/TagFilters";
 import { useState } from "react";
@@ -86,7 +85,6 @@ export default function Home () {
 
     return (
       <>
-        <Header />
 
       <main>
       <Hero

@@ -1,8 +1,11 @@
 import SearchBar from "./SearchBar";
+import Header from "./Header";
 
 export default function Hero({ search, onSearchChange }) {
     return (
-        <header className="hero">
+        <section className="hero">
+            <Header />
+
             <div className="hero__content">
                 <h1>
                     DÉCOUVREZ NOS RECETTES
@@ -15,6 +18,6 @@ export default function Hero({ search, onSearchChange }) {
                     onSearchChange={onSearchChange}
                 />
             </div>
-        </header>
+        </section>
     );
 }

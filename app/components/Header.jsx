@@ -1,9 +1,11 @@
 export default function Header(){
     return (
         <header className="site-header">
-            <div className="site-header__logo">
-                <span>LES PETITS PLATS</span>
-            </div>
+            <img
+                src="/images/logo.webp.png"
+                alt='Les Petits Plats'
+                className="site-header__logo"
+                />
         </header>
     )
 }
