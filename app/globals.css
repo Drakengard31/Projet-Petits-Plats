@@ -16,7 +16,7 @@ body {
   min-height: 500px;
   background:
           linear-gradient(rgba(0, 0, 0, 0.55), rgba(0, 0, 0, 0.55)),
-          url("/images/Recette01.jpg") center 45% / cover;
+          url("/images/hero-background.png") center center / cover no-repeat;
   display: block;
   text-align: center;
   padding: 130px 20px 70px;
