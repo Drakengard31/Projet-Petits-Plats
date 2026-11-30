@@ -1,7 +1,19 @@
 
+import { Suspense } from "react";
+import { notFound } from "next/navigation";
+import Image from "next/image";
+import Link from "next/link";
 import recipes from "../../data/recipes.json";
 
-export default async function RecipePage({ params }) {
+export default function RecipePage({ params }) {
+    return (
+        <Suspense fallback={<p>Chargement de la recette...</p>}>
+            <RecipeContent params={params} />
+        </Suspense>
+    );
+}
+
+async function RecipeContent({ params }) {
     const { slug } = await params;
 
     const recipe = recipes.find(
@@ -9,26 +21,32 @@ export default async function RecipePage({ params }) {
     );
 
     if (!recipe) {
-        return <h1>Recette introuvable</h1>;
+        notFound();
     }
 
     return (
         <>
             <header className="recipe-header">
-                <a href="/" aria-label="Retour à l'accueil">
-                    <img
+                <Link href="/" aria-label="Retour à l'accueil">
+                    <Image
                         src="/images/logo.webp.png"
                         alt="Les Petits Plats"
+                        width={170}
+                        height={50}
                         className="recipe-header__logo"
                     />
-                </a>
+                </Link>
             </header>
 
             <main className="recipe-detail">
                 <div className="recipe-detail__image">
-                    <img
+                    <Image
                         src={`/images/${recipe.image}`}
                         alt={recipe.name}
+                        width={600}
+                        height={700}
+                        sizes="(max-width: 768px) 100vw, 50vw"
+                        className="recipe-detail__image"
                     />
                 </div>
 

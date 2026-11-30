@@ -1,5 +1,4 @@
-
-
+import Image from "next/image";
 import Link from "next/link";
 
 export default function RecipeCard({ recipe }) {
@@ -10,9 +9,11 @@ export default function RecipeCard({ recipe }) {
         >
             <article className="recipe-card">
                 <div className="recipe-card__image-container">
-                    <img
+                    <Image
                         src={`/images/${recipe.image}`}
                         alt={recipe.name}
+                        fill
+                        sizes="(max-width: 600px) 100vw, (max-width: 900px) 50vw, 33vw"
                         className="recipe-card__image"
                     />
 

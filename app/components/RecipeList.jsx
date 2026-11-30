@@ -1,24 +1,25 @@
+
 import RecipeCard from "./RecipeCard";
 
 export default function RecipeList({ recipes }) {
-    if (recipes.length === 0) {
-        return (
-            <p className="no-recipes">
-                Aucune recette ne correspond à votre recherche.
-            </p>
-        );
-    }
-
     return (
         <section className="recipes-section">
-            <div className="recipes-grid">
-                {recipes.map((recipe) => (
-                    <RecipeCard
-                        key={recipe.id}
-                        recipe={recipe}
-                    />
-                ))}
-            </div>
+            {recipes.length > 0 ? (
+                <div className="recipes-grid">
+                    {recipes.map((recipe) => (
+                        <RecipeCard
+                            key={recipe.id}
+                            recipe={recipe}
+                        />
+                    ))}
+                </div>
+            ) : (
+                <p className="no-recipes">
+                    Aucune recette ne correspond à votre recherche.
+                    Essayez de modifier vos critères.
+                </p>
+            )}
         </section>
     );
 }
+
