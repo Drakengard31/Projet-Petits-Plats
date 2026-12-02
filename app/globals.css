@@ -492,3 +492,69 @@ body {
     height: 85px;
   }
 }
+
+/* PAGE 404 */
+
+.not-found {
+  position: relative;
+  min-height: calc(100vh - 90px);
+  background:
+          linear-gradient(rgba(0, 0, 0, 0.65), rgba(0, 0, 0, 0.65)),
+          url("/images/hero-background.png") center center / cover no-repeat;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 120px 20px;
+}
+
+.not-found__header {
+  position: absolute;
+  top: 40px;
+  left: 5%;
+}
+
+.not-found__header img {
+  display: block;
+  width: 250px;
+  height: auto;
+}
+
+.not-found__content {
+  text-align: center;
+  color: white;
+}
+
+.not-found__content h1 {
+  color: #ffd15a;
+  font-size: 80px;
+  margin-bottom: 30px;
+}
+
+.not-found__content p {
+  font-size: 36px;
+  font-weight: bold;
+  margin: 0;
+}
+
+@media (max-width: 600px) {
+  .not-found {
+    min-height: calc(100vh - 90px);
+    padding: 100px 20px;
+  }
+
+  .not-found__header {
+    top: 25px;
+  }
+
+  .not-found__header img {
+    width: 190px;
+  }
+
+  .not-found__content h1 {
+    font-size: 55px;
+  }
+
+  .not-found__content p {
+    font-size: 23px;
+  }
+}
