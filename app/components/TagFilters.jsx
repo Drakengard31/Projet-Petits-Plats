@@ -3,25 +3,45 @@
 
 import { useState } from "react";
 
-export default function TagFilters({  recipeCount, ingredients,appliances, ustensils,selectedIngredients, selectedAppliances, selectedUstensils, onToggleIngredient, onToggleAppliance, onToggleUstensil }) {
-    const [isOpen, setIsOpen] = useState(false);
-    const [ingredientSearch, setIngredientSearch] = useState("");
+function SearchIcon() {
+    return (
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="10.8" cy="10.8" r="6.8" />
+            <path d="m16 16 5 5" />
+        </svg>
+    );
+}
 
+export default function TagFilters({
+                                       recipeCount,
+                                       ingredients,
+                                       appliances,
+                                       ustensils,
+                                       selectedIngredients,
+                                       selectedAppliances,
+                                       selectedUstensils,
+                                       onToggleIngredient,
+                                       onToggleAppliance,
+                                       onToggleUstensil,
+                                   }) {
+    const [isOpen, setIsOpen] = useState(false);
     const [isApplianceOpen, setIsApplianceOpen] = useState(false);
     const [isUstensilOpen, setIsUstensilOpen] = useState(false);
+
+    const [ingredientSearch, setIngredientSearch] = useState("");
     const [applianceSearch, setApplianceSearch] = useState("");
     const [ustensilSearch, setUstensilSearch] = useState("");
 
-
     const filteredIngredients = ingredients.filter((ingredient) =>
-        ingredient.includes(ingredientSearch.toLowerCase())
+        ingredient.toLowerCase().includes(ingredientSearch.toLowerCase())
     );
+
     const filteredAppliances = appliances.filter((appliance) =>
-        appliance.includes(applianceSearch.toLowerCase())
+        appliance.toLowerCase().includes(applianceSearch.toLowerCase())
     );
 
     const filteredUstensils = ustensils.filter((ustensil) =>
-        ustensil.includes(ustensilSearch.toLowerCase())
+        ustensil.toLowerCase().includes(ustensilSearch.toLowerCase())
     );
 
     return (
@@ -30,20 +50,24 @@ export default function TagFilters({  recipeCount, ingredients,appliances, usten
                 <button
                     className={isOpen ? "filter-button is-open" : "filter-button"}
                     onClick={() => setIsOpen(!isOpen)}
+                    aria-expanded={isOpen}
                 >
                     Ingrédients
                 </button>
 
                 {isOpen && (
                     <div className="ingredient-dropdown">
-                        <input
-                            type="search"
-                            placeholder="Rechercher un ingrédient..."
-                            value={ingredientSearch}
-                            onChange={(event) =>
-                                setIngredientSearch(event.target.value)
-                            }
-                        />
+                        <div className="filter-search">
+                            <input
+                                type="search"
+                                placeholder="Rechercher..."
+                                value={ingredientSearch}
+                                onChange={(event) =>
+                                    setIngredientSearch(event.target.value)
+                                }
+                            />
+                            <SearchIcon />
+                        </div>
 
                         <ul>
                             {filteredIngredients.map((ingredient) => (
@@ -55,7 +79,6 @@ export default function TagFilters({  recipeCount, ingredients,appliances, usten
                                             : ""
                                     }
                                     onClick={() => onToggleIngredient(ingredient)}
-                                    style={{ cursor: "pointer" }}
                                 >
                                     {ingredient}
                                     {selectedIngredients.includes(ingredient) && " ✓"}
@@ -68,23 +91,28 @@ export default function TagFilters({  recipeCount, ingredients,appliances, usten
 
             <div className="appliance-filter">
                 <button
-                    className={isApplianceOpen ? "filter-button is-open" : "filter-button"}
+                    className={
+                        isApplianceOpen ? "filter-button is-open" : "filter-button"
+                    }
                     onClick={() => setIsApplianceOpen(!isApplianceOpen)}
+                    aria-expanded={isApplianceOpen}
                 >
                     Appareils
                 </button>
 
-
                 {isApplianceOpen && (
                     <div className="appliance-dropdown">
-                        <input
-                            type="search"
-                            placeholder="Rechercher un appareil..."
-                            value={applianceSearch}
-                            onChange={(event) =>
-                                setApplianceSearch(event.target.value)
-                            }
-                        />
+                        <div className="filter-search">
+                            <input
+                                type="search"
+                                placeholder="Rechercher..."
+                                value={applianceSearch}
+                                onChange={(event) =>
+                                    setApplianceSearch(event.target.value)
+                                }
+                            />
+                            <SearchIcon />
+                        </div>
 
                         <ul>
                             {filteredAppliances.map((appliance) => (
@@ -96,7 +124,6 @@ export default function TagFilters({  recipeCount, ingredients,appliances, usten
                                             : ""
                                     }
                                     onClick={() => onToggleAppliance(appliance)}
-                                    style={{ cursor: "pointer" }}
                                 >
                                     {appliance}
                                     {selectedAppliances.includes(appliance) && " ✓"}
@@ -105,27 +132,32 @@ export default function TagFilters({  recipeCount, ingredients,appliances, usten
                         </ul>
                     </div>
                 )}
-                </div>
-
+            </div>
 
             <div className="ustensil-filter">
                 <button
-                    className={isUstensilOpen ? "filter-button is-open" : "filter-button"}
+                    className={
+                        isUstensilOpen ? "filter-button is-open" : "filter-button"
+                    }
                     onClick={() => setIsUstensilOpen(!isUstensilOpen)}
+                    aria-expanded={isUstensilOpen}
                 >
                     Ustensiles
                 </button>
 
                 {isUstensilOpen && (
                     <div className="ustensil-dropdown">
-                        <input
-                            type="search"
-                            placeholder="Rechercher un ustensile..."
-                            value={ustensilSearch}
-                            onChange={(event) =>
-                                setUstensilSearch(event.target.value)
-                            }
-                        />
+                        <div className="filter-search">
+                            <input
+                                type="search"
+                                placeholder="Rechercher..."
+                                value={ustensilSearch}
+                                onChange={(event) =>
+                                    setUstensilSearch(event.target.value)
+                                }
+                            />
+                            <SearchIcon />
+                        </div>
 
                         <ul>
                             {filteredUstensils.map((ustensil) => (
@@ -137,7 +169,6 @@ export default function TagFilters({  recipeCount, ingredients,appliances, usten
                                             : ""
                                     }
                                     onClick={() => onToggleUstensil(ustensil)}
-                                    style={{ cursor: "pointer" }}
                                 >
                                     {ustensil}
                                     {selectedUstensils.includes(ustensil) && " ✓"}
@@ -171,20 +202,19 @@ export default function TagFilters({  recipeCount, ingredients,appliances, usten
                     </button>
                 ))}
 
-                {selectedUstensils.map((utensil) => (
+                {selectedUstensils.map((ustensil) => (
                     <button
-                        key={`utensil-${utensil}`}
+                        key={`ustensil-${ustensil}`}
                         className="selected-tag"
-                        onClick={() => onToggleUstensil(utensil)}
+                        onClick={() => onToggleUstensil(ustensil)}
                     >
-                        {utensil}
+                        {ustensil}
                         <span>×</span>
                     </button>
                 ))}
             </div>
 
-
-            <span>{recipeCount} recettes</span>
+            <span className="recipe-count">{recipeCount} recettes</span>
         </div>
     );
 }
