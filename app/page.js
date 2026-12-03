@@ -5,6 +5,7 @@ import RecipeList from "./components/RecipeList";
 import Hero from "./components/Hero";
 import TagFilters from "./components/TagFilters";
 import { useState } from "react";
+import Footer from "./components/Footer";
 
 
 export default function Home () {
@@ -131,6 +132,8 @@ export default function Home () {
 
           <RecipeList recipes={filteredRecipes} />
       </main>
+
+          <Footer />
         </>
   );
 }
