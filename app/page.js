@@ -95,7 +95,7 @@ export default function Home () {
       />
 
           <TagFilters
-              recipeCount={filteredRecipes.length}
+              recipeCount={recipes.length}
 
               ingredients={allIngredients}
               appliances={allAppliances}
